@@ -3,6 +3,9 @@ import json
 
 role = sys.argv[1].strip().lower()
 
+print(f"DEBUG: Generating roadmap for role: {role}", file=sys.stderr)
+print(f"LOG: Generating roadmap for role: {role}")
+
 roadmaps = {
     "data scientist": [
         "Learn Python, SQL, and Excel",
@@ -111,6 +114,15 @@ roadmaps = {
     ]
 }
 
-output = {"role": role, "steps": roadmaps.get(role, ["No roadmap found for this role."])}
-print(json.dumps(output))
+roadmap_steps = roadmaps.get(role)
 
+if roadmap_steps:
+    print(f"DEBUG: Roadmap found with {len(roadmap_steps)} steps", file=sys.stderr)
+    print(f"LOG: Roadmap found for {role}")
+else:
+    print(f"DEBUG: No roadmap found for role: {role}", file=sys.stderr)
+    print(f"LOG ERROR: No roadmap found for role: {role}")
+    roadmap_steps = ["No roadmap found for this role."]
+
+output = {"role": role, "steps": roadmap_steps}
+print(json.dumps(output))
